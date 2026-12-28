@@ -24,7 +24,7 @@ public class Main {
         // Descuento: 2550*0.15 = 382.50
         // Impuestos (Tras descuento) (2550-382.5)*0.21 = 455.17
         // Total tras impuestos = 2550-382.5+455.175 = 2622.675
-        System.out.println("Total de la compra con impuestos y descuento: $" + totalCompra);
+        System.out.printf("Total de la compra con impuestos y descuento: $%.2f %n ", totalCompra);
     }
 
     // Calcula el total de una compra en base a los productos y cantidades
@@ -40,7 +40,7 @@ public class Main {
     // Calcula el subtotal de la compra
     public static double calcularSubtotal(List<String> productos, List<Double> precios, int[] cantidades) {
         double subtotal = 0;
-        for (int i = 0; i <= productos.size(); i++) {
+        for (int i = 0; i < productos.size(); i++) {
             subtotal += precios.get(i) * cantidades[i];
         }
         System.out.println("Subtotal: $" + subtotal);
@@ -63,6 +63,6 @@ public class Main {
     // Calcula los impuestos aplicados al total con descuento
     public static double calcularImpuestos(double total) {
         final double IMPUESTO = 0.21; // Impuesto del 21%
-        return total * IMPUESTO;
+        return total * (1 + IMPUESTO);
     }
 }
